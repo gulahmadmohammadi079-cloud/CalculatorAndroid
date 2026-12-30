@@ -1,0 +1,30 @@
+plugins {
+    id 'com.android.application' version '8.7.3'
+}
+
+android {
+    namespace 'com.example.calculator'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.example.calculator'
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_8
+        targetCompatibility JavaVersion.VERSION_8
+    }
+
+    // Keep the Java source and manifest directly in the repository root.
+    sourceSets {
+        main {
+            manifest.srcFile 'AndroidManifest.xml'
+            java.srcDirs = ['.']
+            java.exclude '**/build/**', '**/.gradle/**'
+        }
+    }
+}
